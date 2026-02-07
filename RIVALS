@@ -1,0 +1,85 @@
+local Player = game.Players.LocalPlayer
+local TweenService = game.GetService("TweenService")
+local UserInputService = game.GetService("UserInputService")
+
+-- 1. 키 인증 UI 생성
+local MainGui = Instance.new("ScreenGui", Player.PlayerGui)
+MainGui.Name = "AprilFoolsMenu"
+
+local KeyFrame = Instance.new("Frame", MainGui)
+KeyFrame.Size = UDim2.new(0, 300, 0, 200)
+KeyFrame.Position = UDim2.new(0.5, -150, 0.5, -100)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+
+local KeyInput = Instance.new("TextBox", KeyFrame)
+KeyInput.PlaceholderText = "인증키를 입력하세요 (DORS123)"
+KeyInput.Size = UDim2.new(0.8, 0, 0, 40)
+KeyInput.Position = UDim2.new(0.1, 0, 0.2, 0)
+
+local GetKeyBtn = Instance.new("TextButton", KeyFrame)
+GetKeyBtn.Text = "키 받기 (링크 복사)"
+GetKeyBtn.Size = UDim2.new(0.8, 0, 0, 40)
+GetKeyBtn.Position = UDim2.new(0.1, 0, 0.5, 0)
+
+local SubmitBtn = Instance.new("TextButton", KeyFrame)
+SubmitBtn.Text = "인증하기"
+SubmitBtn.Size = UDim2.new(0.8, 0, 0, 40)
+SubmitBtn.Position = UDim2.new(0.1, 0, 0.75, 0)
+SubmitBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+
+-- 2. 기능 제어 UI (처음엔 숨김)
+local ToolFrame = Instance.new("Frame", MainGui)
+ToolFrame.Visible = false
+ToolFrame.Size = UDim2.new(0, 250, 0, 150)
+ToolFrame.Position = UDim2.new(0, 50, 0.5, -75)
+ToolFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+
+local WallHackBtn = Instance.new("TextButton", ToolFrame)
+WallHackBtn.Text = "총알 뚫기: OFF"
+WallHackBtn.Size = UDim2.new(0.9, 0, 0, 40)
+WallHackBtn.Position = UDim2.new(0.05, 0, 0.15, 0)
+
+local AimModeBtn = Instance.new("TextButton", ToolFrame)
+AimModeBtn.Text = "에임 모드: OFF"
+AimModeBtn.Size = UDim2.new(0.9, 0, 0, 40)
+AimModeBtn.Position = UDim2.new(0.05, 0, 0.55, 0)
+
+--- 기능 변수 ---
+local wallHackEnabled = false
+local aimModeEnabled = false
+local keyLink = "https://your-link-here.com" -- 여기에 개발자님의 링크 적으세요
+
+-- [이벤트] 키 받기 클릭
+GetKeyBtn.MouseButton1Click:Connect(function()
+    setclipboard(keyLink) -- 링크 복사 (대부분의 실행기 지원)
+    print("링크가 복사되었습니다!")
+end)
+
+-- [이벤트] 인증하기 클릭
+SubmitBtn.MouseButton1Click:Connect(function()
+    if KeyInput.Text == "DORS123" then
+        KeyFrame.Visible = false
+        ToolFrame.Visible = true
+        print("인증 성공!")
+    else
+        KeyInput.Text = ""
+        KeyInput.PlaceholderText = "잘못된 키입니다!"
+    end
+end)
+
+-- [이벤트] 총알 뚫기 토글
+WallHackBtn.MouseButton1Click:Connect(function()
+    wallHackEnabled = not wallHackEnabled
+    WallHackBtn.Text = "총알 뚫기: " .. (wallHackEnabled and "ON" or "OFF")
+    WallHackBtn.BackgroundColor3 = wallHackEnabled and Color3.fromRGB(0, 200, 0) or Color3.fromRGB(200, 0, 0)
+    -- 여기에 아까 만든 wallHack 로직 연결
+end)
+
+-- [이벤트] 에임 모드 토글
+AimModeBtn.MouseButton1Click:Connect(function()
+    aimModeEnabled = not aimModeEnabled
+    AimModeBtn.Text = "에임 모드: " .. (aimModeEnabled and "ON" or "OFF")
+    AimModeBtn.BackgroundColor3 = aimModeEnabled and Color3.fromRGB(0, 200, 0) or Color3.fromRGB(200, 0, 0)
+    -- 여기에 아까 만든 Waist(허리) 꺾기 로직 연결
+end)
+
